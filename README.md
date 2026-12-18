@@ -120,15 +120,15 @@ setupTestBed({
 });
 ```
 
-## Automatic Cleanup
+## Importing `render` Without Side Effects
 
-`vitest-browser-angular` cleans up the rendered component before each test. To turn that off, import `render` from `vitest-browser-angular/pure` and call `cleanup` yourself:
+Importing `vitest-browser-angular` adds `render` to Vitest's `page` and registers a cleanup that runs before each test. To get `render` without either, import it from `vitest-browser-angular/pure`:
 
 ```ts
-import { cleanup, render } from 'vitest-browser-angular/pure';
+import { render } from 'vitest-browser-angular/pure';
 ```
 
-This turns off only the cleanup of this package. Angular CLI and Analog's `setupTestBed()` also clean up the `TestBed` around each test.
+This does not keep a component from one test to the next. Angular CLI and Analog's `setupTestBed()` clean up the `TestBed` around each test themselves.
 
 ## Usage
 
