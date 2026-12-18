@@ -21,6 +21,14 @@ export default defineConfig({
           include: ['**/zoneless.test.ts'],
         },
       },
+      {
+        // Compiles types only, so it needs neither the Angular plugin nor a browser.
+        extends: false,
+        test: {
+          name: { label: 'types', color: 'blue' },
+          typecheck: { enabled: true, only: true },
+        },
+      },
     ],
     globals: true,
     watch: false,
