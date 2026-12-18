@@ -9,6 +9,6 @@ fix: type-check the values given to `inputs`
 Tests that compiled before can now show type errors:
 
 - a wrong value, or one whose type is wider than the input's, such as `string` for `'s' | 'l'`
-- a value more specific than a generic component declares. Name the type to fix it: `render(ListComponent<User>, { inputs })`
+- for a generic component, an object literal or a callback written for a more specific type. Name the type to fix it: `render(ListComponent<User>, { inputs })`
 
 Aliases, `@Input()` properties and inputs of host directives are accepted unchecked, and so is a misspelt name.
