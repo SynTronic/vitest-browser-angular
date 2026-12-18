@@ -23,10 +23,25 @@ import {
   type LocatorSelectors,
   page,
   type PrettyDOMOptions,
+  server,
   utils,
 } from "vitest/browser";
 
 const { debug, getElementLocatorSelectors } = utils;
+
+let nextTestId = 0;
+
+/**
+ * Gives `element` a test id where it has none, so that the locator built from it
+ * is rooted at that id. Without one the root can be the element's text, and the
+ * locator stops matching as soon as that text changes.
+ */
+function ensureTestIdAttribute(element: HTMLElement) {
+  const testIdAttribute = server.config.browser.locators.testIdAttribute;
+  if (!element.hasAttribute(testIdAttribute)) {
+    element.setAttribute(testIdAttribute, `__vitest_${nextTestId++}__`);
+  }
+}
 
 /**
  * Configuration options for rendering components with Angular Router support.
@@ -334,6 +349,14 @@ export async function render<T>(
 
   fixture.autoDetectChanges();
   await fixture.whenStable();
+
+  ensureTestIdAttribute(baseElement);
+  // The router replaces a routed component's element when it navigates away and
+  // back, and an id on the first element would not reach the second. So a routed
+  // component's `locator` can still be rooted at its text.
+  if (!routerHarness) {
+    ensureTestIdAttribute(container);
+  }
 
   const locator = page.elementLocator(container);
 
