@@ -84,12 +84,12 @@ export interface RoutingConfig {
 
 /**
  * The inputs `render()` takes for a component: a value, or a signal of it, for
- * each signal input.
+ * each public signal input.
  *
  * Any other key is accepted unchecked, because the class type does not show
  * `@Input()` properties, aliases and the inputs of host directives as inputs.
  */
-/* eslint-disable @typescript-eslint/no-explicit-any -- `unknown` matches neither every input signal nor every value */
+/* eslint-disable @typescript-eslint/no-explicit-any -- with `unknown`, an input of a narrower type does not match, nor does an `inputs` object typed as an interface */
 export type Inputs<CMP_TYPE extends Type<unknown>> = {
   [PROP in keyof InstanceType<CMP_TYPE> as InstanceType<CMP_TYPE>[PROP] extends InputSignalWithTransform<
     any,

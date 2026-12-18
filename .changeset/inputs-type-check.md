@@ -4,6 +4,11 @@
 
 fix: type-check the values given to `inputs`
 
-`render()` now checks the value, or the signal of it, given to each `input()`, `input.required()` and `model()`. Before, most components accepted anything, and one with an `input<unknown>()` rejected its other inputs.
+`render()` now checks the value, or the signal of it, given to each public signal input: `input()`, `input.required()`, `model()` and inputs with a `transform`. Before, most components accepted anything, and one with an `input<unknown>()` rejected its other inputs.
 
-A wrong value that compiled before is now a type error. Aliases, `@Input()` properties and inputs of host directives are still accepted unchecked.
+Tests that compiled before can now show type errors:
+
+- a wrong value, or one whose type is wider than the input's, such as `string` for `'s' | 'l'`
+- a value more specific than a generic component declares. Name the type to fix it: `render(ListComponent<User>, { inputs })`
+
+Aliases, `@Input()` properties and inputs of host directives are accepted unchecked, and so is a misspelt name.

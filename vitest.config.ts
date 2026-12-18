@@ -22,15 +22,11 @@ export default defineConfig({
         },
       },
       {
+        // Compiles types only, so it needs neither the Angular plugin nor a browser.
+        extends: false,
         test: {
           name: { label: 'types', color: 'blue' },
-          include: [],
-          typecheck: {
-            enabled: true,
-            include: ['test/**/*.test-d.ts'],
-            // Vitest's own browser types need `@types/node`, which is not installed.
-            ignoreSourceErrors: true,
-          },
+          typecheck: { enabled: true, only: true },
         },
       },
     ],
