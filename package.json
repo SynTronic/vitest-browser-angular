@@ -24,13 +24,13 @@
       "types": "./dist/index.d.mts",
       "default": "./dist/index.mjs"
     },
+    "./pure": {
+      "types": "./dist/pure.d.mts",
+      "default": "./dist/pure.mjs"
+    },
     "./setup-zones": {
       "types": "./dist/setup-zones.d.mts",
       "default": "./dist/setup-zones.mjs"
-    },
-    "./setup-zoneless": {
-      "types": "./dist/setup-zoneless.d.mts",
-      "default": "./dist/setup-zoneless.mjs"
     }
   },
   "main": "./dist/index.mjs",
@@ -87,6 +87,7 @@
     "playwright": "^1.60.0",
     "prettier": "^3.6.2",
     "pretty-quick": "^4.2.2",
+    "publint": "^0.3.25",
     "rxjs": "~7.8.2",
     "simple-git-hooks": "^2.13.1",
     "tsdown": "^0.16.2",
