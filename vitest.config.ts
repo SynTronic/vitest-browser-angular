@@ -21,6 +21,18 @@ export default defineConfig({
           include: ['**/zoneless.test.ts'],
         },
       },
+      {
+        test: {
+          name: { label: 'types', color: 'blue' },
+          include: [],
+          typecheck: {
+            enabled: true,
+            include: ['test/**/*.test-d.ts'],
+            // Vitest's own browser types need `@types/node`, which is not installed.
+            ignoreSourceErrors: true,
+          },
+        },
+      },
     ],
     globals: true,
     watch: false,

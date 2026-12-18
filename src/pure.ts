@@ -1,8 +1,9 @@
 import type {
   EnvironmentProviders,
-  InputSignal,
+  InputSignalWithTransform,
   OutputEmitterRef,
   Provider,
+  Signal,
   Type,
 } from "@angular/core";
 import { inputBinding, isSignal, outputBinding } from "@angular/core";
@@ -81,13 +82,28 @@ export interface RoutingConfig {
   disableInputBinding?: boolean;
 }
 
-export type Inputs<CMP_TYPE extends Type<unknown>> = Partial<{
-  [PROP in keyof InstanceType<CMP_TYPE> as InstanceType<CMP_TYPE>[PROP] extends InputSignal<unknown>
+/**
+ * The inputs `render()` takes for a component: a value, or a signal of it, for
+ * each signal input.
+ *
+ * Any other key is accepted unchecked, because the class type does not show
+ * `@Input()` properties, aliases and the inputs of host directives as inputs.
+ */
+/* eslint-disable @typescript-eslint/no-explicit-any -- `unknown` matches neither every input signal nor every value */
+export type Inputs<CMP_TYPE extends Type<unknown>> = {
+  [PROP in keyof InstanceType<CMP_TYPE> as InstanceType<CMP_TYPE>[PROP] extends InputSignalWithTransform<
+    any,
+    any
+  >
     ? PROP
-    : never]: InstanceType<CMP_TYPE>[PROP] extends InputSignal<infer VALUE>
-    ? VALUE
+    : never]?: InstanceType<CMP_TYPE>[PROP] extends InputSignalWithTransform<
+    any,
+    infer VALUE
+  >
+    ? VALUE | Signal<VALUE>
     : never;
-}>;
+} & { [key: string]: any };
+/* eslint-enable @typescript-eslint/no-explicit-any */
 
 export type OutputKeys<CMP_TYPE extends Type<unknown>> = {
   [PROP in keyof InstanceType<CMP_TYPE>]: InstanceType<CMP_TYPE>[PROP] extends OutputEmitterRef<unknown>
